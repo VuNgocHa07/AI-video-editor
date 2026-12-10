@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Video Showcase • Vũ Ngọc Hà</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        /* Bảng màu Cottagecore Vườn Hoa Cánh Bướm & Xanh Rừng Sâu lấy cảm hứng từ ANH 1.jpg */
+        --forest-dark: #1d2b1f;
+        --forest-deep: #293c2b;
+        --olive-footer: #444931;
+        --sage-accent: #4c6b4e;
+        --wood-brown: #6e472b;
+        --warm-gold: #c98a4b;
+        --cosmos-pink: #d47a84;
+        --cosmos-soft: #f5e6e8;
+        --cream-bg: #f6f3ec;
+        --cream-card: rgba(251, 249, 244, 0.88);
+        --cream-solid: #fbf9f4;
+        --cream-footer-btn: #d5d3b8;
+        --text-main: #2b2723;
+        --text-muted: #786f66;
+        --border-soft: rgba(110, 71, 43, 0.16);
+        --shadow-soft: 0 12px 32px rgba(29, 43, 31, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Be Vietnam Pro", sans-serif;
+        color: var(--text-main);
+        background-color: var(--forest-dark);
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      /* =========================================================
+         ẢNH NỀN CỐ ĐỊNH FULL MÀN HÌNH (ANH 1.jpg)
+      ========================================================= */
+      .fixed-bg-layer {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: url("ANH 1.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        transform: scale(1.02);
+      }
+
+      .bg-dim-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: rgba(25, 36, 26, 0.12);
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+        transition:
+          background 0.35s ease,
+          backdrop-filter 0.35s ease;
+        pointer-events: none;
+      }
+
+      body.scrolled-mode .bg-dim-overlay {
+        background: rgba(25, 36, 26, 0.45);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+
+      /* =========================================================
+         TOP BANNER (HỌC CÁCH LÀM BANNER NHƯ TRANG1.HTML, KHÔNG SANG TRANG KHÁC,
+         GIỮ NÚT CHUYỂN NGÔN NGỮ)
+      ========================================================= */
+      .top-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 40px;
+        background: rgba(29, 43, 31, 0.78);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(246, 243, 236, 0.15);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--cream-solid);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: 0.3px;
+      }
+
+      .brand-badge {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          var(--warm-gold),
+          var(--wood-brown)
+        );
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+
+      .header-right-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      /* =========================================================
+         NÚT CHỌN NGÔN NGỮ (VI / EN / DE)
+      ========================================================= */
+      .lang-switcher {
+        position: relative;
+      }
+
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 243, 236, 0.24);
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--cream-solid);
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.22s ease;
+      }
+
+      .lang-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: var(--warm-gold);
+      }
+
+      .lang-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 155px;
+        background: var(--cream-solid);
+        color: var(--text-main);
+        border-radius: 14px;
+        border: 1px solid var(--border-soft);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        padding: 6px;
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 1200;
+      }
+
+      .lang-menu.open {
+        display: flex;
+      }
+
+      .lang-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.18s ease;
+      }
+
+      .lang-option:hover {
+        background: #efe9df;
+      }
+
+      .lang-option.active {
+        background: rgba(41, 60, 43, 0.12);
+        color: var(--forest-dark);
+        font-weight: 700;
+      }
+
+      /* =========================================================
+         HERO SECTION (CHIẾM 2/3 MÀN HÌNH BAN ĐẦU ĐỂ NGẮM TRỌN ẢNH NỀN)
+      ========================================================= */
+      .hero-showcase {
+        height: 66.67vh;
+        min-height: 430px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 80px 40px 36px;
+        position: relative;
+        background: linear-gradient(
+          to bottom,
+          rgba(29, 43, 31, 0.25) 0%,
+          rgba(29, 43, 31, 0.05) 45%,
+          rgba(29, 43, 31, 0.72) 100%
+        );
+      }
+
+      .hero-inner {
+        max-width: 1080px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .hero-text-box {
+        max-width: 720px;
+        color: var(--cream-solid);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(201, 138, 75, 0.92);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .hero-title {
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 8px;
+      }
+
+      .hero-title span.en-sub {
+        color: #f3c892;
+        margin-left: 8px;
+        font-weight: 700;
+      }
+
+      .scroll-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(246, 243, 236, 0.92);
+        color: var(--forest-dark);
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .scroll-cue:hover {
+        transform: translateY(-2px);
+        background: #fff;
+      }
+
+      /* =========================================================
+         MAIN SHOWCASE CONTAINER (BÊN DƯỚI CHIA THÀNH VIDEO 1 & VIDEO 2)
+      ========================================================= */
+      .main-wrapper {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px 84px;
+      }
+
+      .glass-sheet {
+        background: rgba(246, 243, 236, 0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.68);
+        box-shadow: 0 20px 50px rgba(18, 28, 20, 0.35);
+        padding: 36px 38px 46px;
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+      }
+
+      .section-intro-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .section-intro-bar h2 {
+        font-size: 1.38rem;
+        color: var(--forest-dark);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-intro-bar h2 i {
+        color: var(--wood-brown);
+      }
+
+      .workflow-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .wf-pill {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--wood-brown);
+        background: rgba(201, 138, 75, 0.14);
+        border: 1px solid rgba(201, 138, 75, 0.3);
+        padding: 5px 12px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* =========================================================
+         THẺ TRÌNH CHIẾU TỪNG VIDEO (VIDEO 1 & VIDEO 2)
+      ========================================================= */
+      .video-project-card {
+        background: rgba(255, 253, 249, 0.92);
+        border: 1px solid rgba(110, 71, 43, 0.16);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(29, 43, 31, 0.08);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .video-project-card:hover {
+        box-shadow: 0 14px 36px rgba(29, 43, 31, 0.13);
+      }
+
+      .video-card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .video-number-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--forest-deep);
+        color: var(--cream-solid);
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 999px;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+
+      .video-date-pill {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--sage-accent);
+        background: rgba(76, 107, 78, 0.12);
+        padding: 5px 12px;
+        border-radius: 999px;
+      }
+
+      .video-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--forest-dark);
+        margin-top: 8px;
+      }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      /* KHUNG VIDEO PLAYER MP4 */
+      .video-player-shell {
+        position: relative;
+        background: #182219;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 2px solid rgba(110, 71, 43, 0.22);
+        box-shadow: 0 10px 26px rgba(29, 43, 31, 0.2);
+      }
+
+      .video-player-shell video {
+        width: 100%;
+        display: block;
+        max-height: 460px;
+        object-fit: contain;
+        background: #141c15;
+      }
+
+      .video-file-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        background: rgba(29, 43, 31, 0.94);
+        color: rgba(246, 243, 236, 0.88);
+        font-size: 0.78rem;
+      }
+
+      .video-file-caption code {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        color: #f3c892;
+        font-size: 0.76rem;
+      }
+
+      /* 4 BƯỚC QUY TRÌNH MÔ TẢ CHI TIẾT */
+      .process-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: #f7f3eb;
+        border: 1px solid rgba(110, 71, 43, 0.14);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .step-item:hover {
+        transform: translateX(3px);
+        background: #fbf8f1;
+        border-color: rgba(201, 138, 75, 0.45);
+      }
+
+      .step-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 1rem;
+        color: #fff;
+        flex-shrink: 0;
+        margin-top: 2px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      }
+
+      .step-icon.pinterest {
+        background: linear-gradient(135deg, #d64550, #a82832);
+      }
+
+      .step-icon.gemini {
+        background: linear-gradient(135deg, #4c6b4e, #293c2b);
+      }
+
+      .step-icon.kling {
+        background: linear-gradient(135deg, #c98a4b, #8f5824);
+      }
+
+      .step-icon.capcut {
+        background: linear-gradient(135deg, #6e472b, #3f2817);
+      }
+
+      .step-content h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--forest-dark);
+        margin-bottom: 3px;
+      }
+
+      .step-content p {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      /* =========================================================
+         FOOTER GIỐNG ẢNH 4 (NỀN XANH RÊU ĐẬM, LOGO BÊN TRÁI,
+         BỎ MẤY CHỮ KHÔNG CẦN THIẾT, GHI LIÊN HỆ CỦA MÌNH)
+      ========================================================= */
+      .custom-footer {
+        background-color: var(--olive-footer);
+        color: var(--cream-solid);
+        padding: 48px 48px 32px;
+        border-top: 1px solid rgba(246, 243, 236, 0.16);
+      }
+
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      .footer-top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .footer-logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .footer-emblem {
+        width: 84px;
+        height: 84px;
+        border-radius: 14px;
+        background: #fbf9f4;
+        padding: 6px;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        flex-shrink: 0;
+      }
+
+      .footer-emblem-circle {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #9ab06d, #6d8247);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .footer-emblem-circle span.kanji {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .footer-emblem-circle span.sub-tag {
+        font-size: 0.52rem;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-top: 3px;
+        opacity: 0.92;
+      }
+
+      .footer-brand-info h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #f6f3ec;
+        margin-bottom: 4px;
+      }
+
+      .footer-brand-info p {
+        font-size: 0.88rem;
+        color: rgba(246, 243, 236, 0.78);
+      }
+
+      /* CÁC MỤC ĐIỀU HƯỚNG & LIÊN HỆ CỦA MÌNH BÊN PHẢI GIỐNG ẢNH 4 */
+      .footer-nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .footer-nav-links a {
+        color: #f6f3ec;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition:
+          color 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .footer-nav-links a:hover {
+        color: #f3c892;
+      }
+
+      .footer-contact-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: var(--cream-footer-btn);
+        color: #26291c !important;
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-weight: 600 !important;
+        font-size: 0.93rem !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease !important;
+      }
+
+      .footer-contact-pill:hover {
+        background-color: #e7e5cc;
+        transform: translateY(-2px);
+      }
+
+      .footer-bottom-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(246, 243, 236, 0.12);
+        font-size: 0.84rem;
+        color: rgba(235, 232, 208, 0.75);
+      }
+
+      .footer-contact-inline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .footer-contact-inline a {
+        color: rgba(246, 243, 236, 0.88);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s ease;
+      }
+
+      .footer-contact-inline a:hover {
+        color: #f3c892;
+      }
+
+      @media (max-width: 880px) {
+        .top-banner {
+          padding: 12px 18px;
+        }
+        .hero-showcase {
+          padding: 75px 20px 28px;
+        }
+        .glass-sheet {
+          padding: 24px 18px 32px;
+        }
+        .video-grid {
+          grid-template-columns: 1fr;
+        }
+        .custom-footer {
+          padding: 36px 22px 26px;
+        }
+        .footer-top-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ẢNH NỀN CỐ ĐỊNH (ANH 1.jpg) -->
+    <div class="fixed-bg-layer" aria-hidden="true"></div>
+    <div class="bg-dim-overlay" aria-hidden="true"></div>
+
+    <!-- BANNER TRÊN CÙNG (GIỐNG TRANG1.HTML, KHÔNG SANG TRANG KHÁC, GIỮ NÚT CHUYỂN NGÔN NGỮ) -->
+    <header class="top-banner" id="top-home">
+      <a href="#top-home" class="brand-logo">
+        <div class="brand-badge">河</div>
+        <span>Vũ Ngọc Hà</span>
+      </a>
+
+      <div class="header-right-group">
+        <div class="lang-switcher" id="langSwitcher">
+          <button
+            type="button"
+            class="lang-btn"
+            id="langBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <i class="fa-solid fa-globe"></i>
+            <span id="currentLangLabel">VI</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem"></i>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu">
+            <button type="button" class="lang-option active" data-lang="vi">
+              <span>🇻🇳 Tiếng Việt</span>
+              <i class="fa-solid fa-check"></i>
+            </button>
+            <button type="button" class="lang-option" data-lang="en">
+              <span>🇬🇧 English</span>
+            </button>
+            <button type="button" class="lang-option" data-lang="de">
+              <span>🇩🇪 Deutsch</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION CHIẾM 2/3 CHIỀU CAO MÀN HÌNH BAN ĐẦU -->
+    <section class="hero-showcase">
+      <div class="hero-inner">
+        <div class="hero-text-box">
+          <div class="hero-tag">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span data-i18n="heroTag">Bộ Sưu Tập Video AI</span>
+          </div>
+          <h1 class="hero-title">
+            <span data-i18n="heroTitleMain"></span>
+            <span class="en-sub">AI Storytelling Showcase</span>
+          </h1>
+        </div>
+
+        <a href="#video-showcase" class="scroll-cue">
+          <span data-i18n="scrollCue">Xem 2 Video & Quy Trình</span>
+          <i class="fa-solid fa-arrow-down"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- NỘI DUNG CHÍNH: SHOW 2 VIDEO & MÔ TẢ THEO 4 MỤC -->
+    <main id="video-showcase" class="main-wrapper">
+      <div class="glass-sheet">
+        <div class="section-intro-bar">
+          <h2>
+            <i class="fa-solid fa-film"></i>
+            <span data-i18n="sectionHeading"
+              >Quy Trình Sáng Tạo & Trình Chiếu Video</span
+            >
+          </h2>
+          <div class="workflow-badges">
+            <span class="wf-pill"
+              ><i class="fa-brands fa-pinterest"></i> Pinterest</span
+            >
+            <span class="wf-pill"
+              ><i class="fa-solid fa-sparkles"></i> Gemini</span
+            >
+            <span class="wf-pill"
+              ><i class="fa-solid fa-video"></i> Kling AI</span
+            >
+            <span class="wf-pill"
+              ><i class="fa-solid fa-scissors"></i> CapCut</span
+            >
+          </div>
+        </div>
+
+        <!-- ==================== VIDEO 1 ==================== -->
+        <article class="video-project-card" id="video-1">
+          <div class="video-card-header">
+            <div>
+              <span class="video-number-badge">
+                <i class="fa-solid fa-play"></i>
+                <span data-i18n="v1Badge">Video 1</span>
+              </span>
+              <h3 class="video-title">25-11 A PEACEFUL DAY AFTER WORK</h3>
+            </div>
+            <span class="video-date-pill">
+              <i class="fa-regular fa-calendar"></i> 25-11 • Chill & Healing
+              Vlog
+            </span>
+          </div>
+
+          <div class="video-grid">
+            <div class="video-player-shell">
+              <video controls preload="metadata" playsinline>
+                <source
+                  src="25-11 A PEACEFUL DAY AFTER WORK.mp4"
+                  type="video/mp4"
+                />
+                Trình duyệt của bạn chưa hỗ trợ phát trực tiếp định dạng MP4.
+              </video>
+              <div class="video-file-caption">
+                <span><i class="fa-solid fa-file-video"></i> File gốc:</span>
+                <code>25-11 A PEACEFUL DAY AFTER WORK.mp4</code>
+              </div>
+            </div>
+
+            <div class="process-steps">
+              <div class="step-item">
+                <div class="step-icon pinterest">
+                  <i class="fa-brands fa-pinterest-p"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v1Step1Title">
+                    1. Chọn nhân vật trên Pinterest
+                  </h4>
+                  <p data-i18n="v1Step1Desc">
+                    Tìm kiếm mẫu nhân vật phong cách nhẹ nhàng, ấm áp sau giờ
+                    tan làm cùng bảng màu thiên nhiên dịu mắt để làm hình mẫu
+                    xuyên suốt.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-icon gemini">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v1Step2Title">2. Dùng Gemini tạo ảnh ghép</h4>
+                  <p data-i18n="v1Step2Desc">
+                    Sử dụng Gemini để lên ý tưởng bối cảnh, ghép nhân vật vào
+                    không gian thư giãn buổi chiều tà đồng bộ ánh sáng và giữ
+                    nhất quán khuôn mặt.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-icon kling">
+                  <i class="fa-solid fa-clapperboard"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v1Step3Title">
+                    3. Dùng Kling tạo video hoàn chỉnh
+                  </h4>
+                  <p data-i18n="v1Step3Desc">
+                    Đưa các khung hình đã ghép vào Kling AI để tạo chuyển động
+                    tự nhiên, gió nhẹ, ánh nắng xuyên qua khung cửa và biểu cảm
+                    thư thái.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-icon capcut">
+                  <i class="fa-solid fa-scissors"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v1Step4Title">
+                    4. CapCut edit tạo banner chuyển cảnh
+                  </h4>
+                  <p data-i18n="v1Step4Desc">
+                    Hậu kỳ trên CapCut, thiết kế banner tiêu đề mở đầu, chèn
+                    hiệu ứng chuyển cảnh mượt mà cùng âm thanh thiên nhiên chữa
+                    lành.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== VIDEO 2 ==================== -->
+        <article class="video-project-card" id="video-2">
+          <div class="video-card-header">
+            <div>
+              <span class="video-number-badge">
+                <i class="fa-solid fa-play"></i>
+                <span data-i18n="v2Badge">Video 2</span>
+              </span>
+              <h3 class="video-title">26-11 CAMPING WITH ME</h3>
+            </div>
+            <span class="video-date-pill">
+              <i class="fa-regular fa-calendar"></i> 26-11 • Outdoor & Nature
+              Vlog
+            </span>
+          </div>
+
+          <div class="video-grid">
+            <div class="video-player-shell">
+              <video controls preload="metadata" playsinline>
+                <source src="26-11 CAMPING WITH ME.mp4" type="video/mp4" />
+                Trình duyệt của bạn chưa hỗ trợ phát trực tiếp định dạng MP4.
+              </video>
+              <div class="video-file-caption">
+                <span><i class="fa-solid fa-file-video"></i> File gốc:</span>
+                <code>26-11 CAMPING WITH ME.mp4</code>
+              </div>
+            </div>
+
+            <div class="process-steps">
+              <div class="step-item">
+                <div class="step-icon pinterest">
+                  <i class="fa-brands fa-pinterest-p"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v2Step1Title">
+                    1. Chọn nhân vật trên Pinterest
+                  </h4>
+                  <p data-i18n="v2Step1Desc">
+                    Sưu tầm tạo hình nhân vật dã ngoại năng động, trang phục cắm
+                    trại hài hòa với rừng cây xanh và ánh lửa trại ấm cúng.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-icon gemini">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v2Step2Title">2. Dùng Gemini tạo ảnh ghép</h4>
+                  <p data-i18n="v2Step2Desc">
+                    Kết hợp nhân vật cùng lều trại, thảm cỏ và cảnh thiên nhiên
+                    bằng Gemini để tạo chuỗi ảnh phân cảnh liền mạch trước khi
+                    diễn hoạt.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-icon kling">
+                  <i class="fa-solid fa-clapperboard"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v2Step3Title">
+                    3. Dùng Kling tạo video hoàn chỉnh
+                  </h4>
+                  <p data-i18n="v2Step3Desc">
+                    Chuyển hóa từng khung ảnh cắm trại thành thước phim sống
+                    động trên Kling AI với chuyển động máy quay mượt mà và hiệu
+                    ứng ánh sáng tự nhiên.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-icon capcut">
+                  <i class="fa-solid fa-scissors"></i>
+                </div>
+                <div class="step-content">
+                  <h4 data-i18n="v2Step4Title">
+                    4. CapCut edit tạo banner chuyển cảnh
+                  </h4>
+                  <p data-i18n="v2Step4Desc">
+                    Ghép nối các phân đoạn trên CapCut, tạo banner chữ nghệ
+                    thuật, nhịp chuyển cảnh theo nhạc nền acoustic và cân chỉnh
+                    màu sắc.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- FOOTER GIỐNG ẢNH 4 (BỎ MẤY CHỮ KHÔNG CẦN THIẾT, GHI LIÊN HỆ CỦA MÌNH) -->
+    <footer class="custom-footer" id="contact-footer">
+      <div class="footer-inner">
+        <div class="footer-top-row">
+          <div class="footer-logo-wrap">
+            <div class="footer-emblem">
+              <div class="footer-emblem-circle">
+                <span class="kanji">河</span>
+                <span class="sub-tag">Vũ Ngọc Hà</span>
+              </div>
+            </div>
+            <div class="footer-brand-info">
+              <h3>Vũ Ngọc Hà</h3>
+              <p data-i18n="footerSubtitle">
+                AI Video Creator • Storytelling & Visual Design
+              </p>
+            </div>
+          </div>
+
+          <div class="footer-nav-links">
+            <a href="#top-home" data-i18n="footerHome">Trang chủ</a>
+            <a href="#video-1" data-i18n="footerV1">Video 1</a>
+            <a href="#video-2" data-i18n="footerV2">Video 2</a>
+            <a
+              href="mailto:vungochavungocha13102007@gmail.com"
+              class="footer-contact-pill"
+            >
+              <i class="fa-regular fa-envelope"></i>
+              <span data-i18n="footerContactBtn">Liên hệ với mình</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom-row">
+          <span>Copyright © Vũ Ngọc Hà</span>
+          <div class="footer-contact-inline">
+            <a href="mailto:vungocha.work@gmail.com">
+              <i class="fa-solid fa-envelope"></i>
+              <span>vungocha13102007@gmail.com</span>
+            </a>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-github"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // =========================================================================
+      // DỮ LIỆU CHUYỂN NGÔN NGỮ (VI / EN / DE)
+      // =========================================================================
+      const uiTranslations = {
+        vi: {
+          heroTag: "Bộ Sưu Tập Video AI",
+          heroTitleMain: "Khoảnh Khắc Bình Yên",
+          scrollCue: "Xem 2 Video & Quy Trình",
+          sectionHeading: "Quy Trình Sáng Tạo & Trình Chiếu Video",
+          v1Badge: "Video 1",
+          v1Step1Title: "1. Chọn nhân vật trên Pinterest",
+          v1Step1Desc:
+            "Tìm kiếm mẫu nhân vật phong cách nhẹ nhàng, ấm áp sau giờ tan làm cùng bảng màu thiên nhiên dịu mắt để làm hình mẫu xuyên suốt.",
+          v1Step2Title: "2. Dùng Gemini tạo ảnh ghép",
+          v1Step2Desc:
+            "Sử dụng Gemini để lên ý tưởng bối cảnh, ghép nhân vật vào không gian thư giãn buổi chiều tà đồng bộ ánh sáng và giữ nhất quán khuôn mặt.",
+          v1Step3Title: "3. Dùng Kling tạo video hoàn chỉnh",
+          v1Step3Desc:
+            "Đưa các khung hình đã ghép vào Kling AI để tạo chuyển động tự nhiên, gió nhẹ, ánh nắng xuyên qua khung cửa và biểu cảm thư thái.",
+          v1Step4Title: "4. CapCut edit tạo banner chuyển cảnh",
+          v1Step4Desc:
+            "Hậu kỳ trên CapCut, thiết kế banner tiêu đề mở đầu, chèn hiệu ứng chuyển cảnh mượt mà cùng âm thanh thiên nhiên chữa lành.",
+          v2Badge: "Video 2",
+          v2Step1Title: "1. Chọn nhân vật trên Pinterest",
+          v2Step1Desc:
+            "Sưu tầm tạo hình nhân vật dã ngoại năng động, trang phục cắm trại hài hòa với rừng cây xanh và ánh lửa trại ấm cúng.",
+          v2Step2Title: "2. Dùng Gemini tạo ảnh ghép",
+          v2Step2Desc:
+            "Kết hợp nhân vật cùng lều trại, thảm cỏ và cảnh thiên nhiên bằng Gemini để tạo chuỗi ảnh phân cảnh liền mạch trước khi diễn hoạt.",
+          v2Step3Title: "3. Dùng Kling tạo video hoàn chỉnh",
+          v2Step3Desc:
+            "Chuyển hóa từng khung ảnh cắm trại thành thước phim sống động trên Kling AI với chuyển động máy quay mượt mà và hiệu ứng ánh sáng tự nhiên.",
+          v2Step4Title: "4. CapCut edit tạo banner chuyển cảnh",
+          v2Step4Desc:
+            "Ghép nối các phân đoạn trên CapCut, tạo banner chữ nghệ thuật, nhịp chuyển cảnh theo nhạc nền acoustic và cân chỉnh màu sắc.",
+          footerSubtitle: "AI Video Creator • Storytelling & Visual Design",
+          footerHome: "Trang chủ",
+          footerV1: "Video 1",
+          footerV2: "Video 2",
+          footerContactBtn: "Liên hệ với mình",
+        },
+        en: {
+          heroTag: "AI Video Showcase",
+          heroTitleMain: "Peaceful Visual Stories",
+          scrollCue: "Watch 2 Videos & Workflow",
+          sectionHeading: "Creative Workflow & Video Showcase",
+          v1Badge: "Video 1",
+          v1Step1Title: "1. Choose Character on Pinterest",
+          v1Step1Desc:
+            "Curated a gentle, cozy character aesthetic for an after-work unwind theme with a soothing natural color palette.",
+          v1Step2Title: "2. Composite Scenes with Gemini",
+          v1Step2Desc:
+            "Used Gemini to blend the character seamlessly into warm late-afternoon settings with consistent lighting and facial features.",
+          v1Step3Title: "3. Generate Full Video with Kling AI",
+          v1Step3Desc:
+            "Animated the composed frames in Kling AI for natural motion, soft breezes, window sunlight, and calm expressions.",
+          v1Step4Title: "4. Edit & Create Transition Banners in CapCut",
+          v1Step4Desc:
+            "Polished the sequence in CapCut, crafting title banners, smooth scene transitions, and soothing ambient audio.",
+          v2Badge: "Video 2",
+          v2Step1Title: "1. Choose Character on Pinterest",
+          v2Step1Desc:
+            "Selected an outdoor camping character design with outfits harmonizing with lush greenery and warm campfire tones.",
+          v2Step2Title: "2. Composite Scenes with Gemini",
+          v2Step2Desc:
+            "Combined the character with tents, meadows, and nature backdrops via Gemini to build a cohesive storyboard.",
+          v2Step3Title: "3. Generate Full Video with Kling AI",
+          v2Step3Desc:
+            "Transformed each camping scene into fluid motion clips on Kling AI with smooth camera movement and natural lighting.",
+          v2Step4Title: "4. Edit & Create Transition Banners in CapCut",
+          v2Step4Desc:
+            "Assembled clips in CapCut with custom transition banners, acoustic rhythm cuts, and warm color grading.",
+          footerSubtitle: "AI Video Creator • Storytelling & Visual Design",
+          footerHome: "Home",
+          footerV1: "Video 1",
+          footerV2: "Video 2",
+          footerContactBtn: "Get in touch",
+        },
+        de: {
+          heroTag: "KI-Video-Galerie",
+          heroTitleMain: "Friedliche Momente",
+          scrollCue: "2 Videos & Workflow ansehen",
+          sectionHeading: "Kreativer Workflow & Video-Präsentation",
+          v1Badge: "Video 1",
+          v1Step1Title: "1. Charakter auf Pinterest auswählen",
+          v1Step1Desc:
+            "Auswahl eines sanften, gemütlichen Charakterstils für die Feierabend-Stimmung mit harmonischen Naturfarben.",
+          v1Step2Title: "2. Bildkomposition mit Gemini erstellen",
+          v1Step2Desc:
+            "Mit Gemini den Charakter stimmig in ruhige Nachmittagsszenen mit einheitlichem Licht und Gesichtsausdruck eingefügt.",
+          v1Step3Title: "3. Komplettes Video mit Kling AI generieren",
+          v1Step3Desc:
+            "Die erstellten Szenen in Kling AI mit natürlichen Bewegungen, sanfter Brise und warmem Sonnenlicht animiert.",
+          v1Step4Title: "4. Schnitt & Übergangsbanner in CapCut",
+          v1Step4Desc:
+            "Feinschliff in CapCut inklusive Titelbannern, weichen Szenenübergängen und entspannenden Naturklängen.",
+          v2Badge: "Video 2",
+          v2Step1Title: "1. Charakter auf Pinterest auswählen",
+          v2Step1Desc:
+            "Auswahl eines Outdoor-Camping-Charakters, dessen Kleidung perfekt mit Waldgrün und Lagerfeuerlicht harmoniert.",
+          v2Step2Title: "2. Bildkomposition mit Gemini erstellen",
+          v2Step2Desc:
+            "Charakter, Zelt und Naturkulisse mit Gemini zu einer zusammenhängenden Szenenfolge kombiniert.",
+          v2Step3Title: "3. Komplettes Video mit Kling AI generieren",
+          v2Step3Desc:
+            "Jede Camping-Szene in Kling AI in lebendige Videoclips mit sanfter Kamerafahrt verwandelt.",
+          v2Step4Title: "4. Schnitt & Übergangsbanner in CapCut",
+          v2Step4Desc:
+            "Clips in CapCut zusammengefügt, kreative Übergangsbanner gestaltet und farblich abgestimmt.",
+          footerSubtitle: "AI Video Creator • Storytelling & Visual Design",
+          footerHome: "Startseite",
+          footerV1: "Video 1",
+          footerV2: "Video 2",
+          footerContactBtn: "Kontakt aufnehmen",
+        },
+      };
+
+      let currentLang = "vi";
+
+      // =========================================================================
+      // HIỆU ỨNG CHUYỂN MỜ NỀN KHI VUỐT XUỐNG (GIỐNG TRANG1.HTML)
+      // =========================================================================
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (window.scrollY > window.innerHeight * 0.25) {
+            document.body.classList.add("scrolled-mode");
+          } else {
+            document.body.classList.remove("scrolled-mode");
+          }
+        },
+        { passive: true },
+      );
+
+      // =========================================================================
+      // ĐIỀU KHIỂN NÚT CHUYỂN NGÔN NGỮ
+      // =========================================================================
+      const langBtn = document.getElementById("langBtn");
+      const langMenu = document.getElementById("langMenu");
+
+      function applyLanguage(lang) {
+        currentLang = uiTranslations[lang] ? lang : "vi";
+        const t = uiTranslations[currentLang];
+
+        document.getElementById("currentLangLabel").textContent =
+          currentLang.toUpperCase();
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+
+        document.querySelectorAll(".lang-option").forEach((opt) => {
+          const isMatch = opt.getAttribute("data-lang") === currentLang;
+          opt.classList.toggle("active", isMatch);
+          const checkIcon = opt.querySelector(".fa-check");
+          if (isMatch && !checkIcon) {
+            opt.insertAdjacentHTML(
+              "beforeend",
+              '<i class="fa-solid fa-check"></i>',
+            );
+          } else if (!isMatch && checkIcon) {
+            checkIcon.remove();
+          }
+        });
+      }
+
+      langBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = langMenu.classList.toggle("open");
+        langBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.querySelectorAll(".lang-option").forEach((opt) => {
+        opt.addEventListener("click", (e) => {
+          e.stopPropagation();
+          applyLanguage(opt.getAttribute("data-lang"));
+          langMenu.classList.remove("open");
+          langBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("click", () => {
+        langMenu.classList.remove("open");
+        langBtn.setAttribute("aria-expanded", "false");
+      });
+    </script>
+  </body>
+</html>
